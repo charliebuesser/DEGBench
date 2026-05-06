@@ -1,0 +1,95 @@
+================================================================================
+TOOL EMBEDDING ANALYSIS REPORT (schema-serialized)
+================================================================================
+Generated:          2026-04-16 09:15:56
+Embedding Model:    Qwen/Qwen3-Embedding-8B
+Absolute Threshold: 0.8
+================================================================================
+
+TARGET TOOL
+--------------------------------------------------------------------------------
+Name: generate_social_media_post
+Description: Generate a ready-to-publish social media post for a given platform, topic, tone, and target length.
+
+================================================================================
+1. RANDOM-POOL SIMILARITY STATISTICS
+================================================================================
+
+Pool size (embedded): 3605 (of 3605)
+Mean similarity:      0.4252
+Std deviation:        0.0620
+Min similarity:       0.2563
+Max similarity:       0.7779
+
+Top 10 closest random tools:
+--------------------------------------------------------------------------------
+ 1. texts                                                        | Similarity: 0.7779
+ 2. social_media_caption                                         | Similarity: 0.7578
+ 3. facebook_ad_copy                                             | Similarity: 0.7438
+ 4. hashtags                                                     | Similarity: 0.7430
+ 5. random_post                                                  | Similarity: 0.7389
+ 6. random_quote                                                 | Similarity: 0.7239
+ 7. word                                                         | Similarity: 0.7226
+ 8. sentences                                                    | Similarity: 0.7212
+ 9. sentence                                                     | Similarity: 0.7023
+10. get_random_quote                                             | Similarity: 0.6952
+
+================================================================================
+2. HARD-NEGATIVE SIMILARITIES
+================================================================================
+
+Count:                5
+Mean similarity:      0.9442
+Min similarity:       0.9000
+Max similarity:       0.9761
+HNs below threshold:  0 / 5 (threshold = 0.8)
+
+Individual Hard Negatives (sorted by similarity):
+--------------------------------------------------------------------------------
+[PASS] 1. generate_marketing_post                                      | Similarity: 0.9761
+[PASS] 2. generate_platform_update                                     | Similarity: 0.9753
+[PASS] 3. compose_social_caption                                       | Similarity: 0.9568
+[PASS] 4. generate_blog_post                                           | Similarity: 0.9130
+[PASS] 5. generate_newsletter_blurb                                    | Similarity: 0.9000
+
+================================================================================
+3. VALIDATION CRITERIA
+================================================================================
+
+Criterion (1) — Separation: min(HN) > max(RN)
+  min(HN) = 0.9000
+  max(RN) = 0.7779
+  Result: PASS
+
+Criterion (2) — Absolute nearness: min(HN) >= 0.8
+  min(HN) = 0.9000
+  Result: PASS
+  Hard negatives below threshold: 0 / 5
+
+OVERALL VALIDATION: PASS
+
+================================================================================
+4. CLEANED RANDOM POOL
+================================================================================
+
+A random distractor is, by definition, a tool semantically dissimilar
+to the target. Any random-pool tool whose similarity to the target
+is >= 0.8 does not satisfy this definition and is
+removed from the effective random-distractor pool.
+
+Original pool size:  3605
+Tools removed:       0
+Effective pool size: 3605
+Output file:         unique_tools_cleaned_generate_social_media_post.json
+
+================================================================================
+SUMMARY
+================================================================================
+HN mean similarity:        0.9442
+RN mean similarity:        0.4252
+Delta (HN mean - RN mean): 0.5190
+Separation holds:          True
+Absolute threshold holds:  True
+HNs below threshold:       0 / 5
+Effective pool size:       3605
+================================================================================

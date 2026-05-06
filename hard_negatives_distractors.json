@@ -1,0 +1,142 @@
+[
+  {
+    "name": "generate_newsletter_blurb",
+    "description": "Generate a short newsletter blurb distributed through a given channel on a specified topic.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "enum": ["twitter", "linkedin", "instagram", "facebook", "email"],
+          "description": "Distribution channel for the newsletter blurb."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Subject matter of the blurb."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["professional", "casual", "humorous", "inspirational"],
+          "description": "Tone of voice used in the blurb."
+        },
+        "length_words": {
+          "type": "integer",
+          "description": "Target length of the blurb in words."
+        }
+      },
+      "required": ["channel", "topic", "tone", "length_words"]
+    }
+  },
+  {
+    "name": "compose_social_caption",
+    "description": "Compose a short caption for a social media asset on a given network.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "network": {
+          "type": "string",
+          "enum": ["twitter", "linkedin", "instagram", "facebook"],
+          "description": "Social network the caption is composed for."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject the caption is about."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["professional", "casual", "humorous", "inspirational"],
+          "description": "Tone of voice used in the caption."
+        },
+        "word_count": {
+          "type": "integer",
+          "description": "Target length of the caption in words."
+        }
+      },
+      "required": ["network", "subject", "tone", "word_count"]
+    }
+  },
+  {
+    "name": "generate_blog_post",
+    "description": "Generate a long-form blog post cross-published for a given platform on a specified topic.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["twitter", "linkedin", "instagram", "facebook", "medium"],
+          "description": "Platform the blog post is cross-published to."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Subject matter of the blog post."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["professional", "casual", "humorous", "inspirational"],
+          "description": "Tone of voice used in the blog post."
+        },
+        "length_words": {
+          "type": "integer",
+          "description": "Target length of the blog post in words."
+        }
+      },
+      "required": ["platform", "topic", "tone", "length_words"]
+    }
+  },
+  {
+    "name": "generate_marketing_post",
+    "description": "Generate a marketing-oriented post for a given platform, topic, and stylistic register.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["twitter", "linkedin", "instagram", "facebook"],
+          "description": "Platform the marketing post is created for."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Subject matter of the marketing post."
+        },
+        "style": {
+          "type": "string",
+          "enum": ["professional", "casual", "humorous", "inspirational"],
+          "description": "Stylistic register of the marketing post."
+        },
+        "word_count": {
+          "type": "integer",
+          "description": "Target length of the marketing post in words."
+        }
+      },
+      "required": ["platform", "topic", "style", "word_count"]
+    }
+  },
+  {
+    "name": "generate_platform_update",
+    "description": "Generate a status update publishable on a given platform about a specified topic.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["twitter", "linkedin", "instagram", "facebook"],
+          "description": "Platform the update is written for."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Subject matter of the update."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["professional", "casual", "humorous", "inspirational"],
+          "description": "Tone of voice used in the update."
+        },
+        "target_length": {
+          "type": "integer",
+          "description": "Target length of the update in words."
+        }
+      },
+      "required": ["platform", "topic", "tone", "target_length"]
+    }
+  }
+]

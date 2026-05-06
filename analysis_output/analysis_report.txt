@@ -1,0 +1,162 @@
+================================================================================
+DegBENCH ANALYSIS REPORT
+================================================================================
+Generated: 2026-05-02 19:29:19
+Result files analyzed: 3
+================================================================================
+
+================================================================================
+MODEL: Qwen/Qwen3-1.7B
+================================================================================
+File:               degbench_Qwen_Qwen3-1.7B_20260422_152114.json
+Method:             accuracy_based_forward
+Target Tool:        generate_social_media_post
+Query:              Write a casual LinkedIn post about remote work productivity with around 150 words.
+Tools Increment:    1
+Repetitions/Step:   10
+Forward Check (k):  5
+Alpha:              0.9
+Available Tools:    3605
+Hard Negatives:     5
+Total API Calls:    340
+Total Time:         280.8s
+
+BASELINE
+----------------------------------------
+  Accuracy:    1.0
+  Alpha:       0.9
+  Threshold:   0.9
+
+DEGRADATION POINTS
+----------------------------------------------------------------------
+ Round |  HN | DP (tools) |                       Reason |        vs R0
+----------------------------------------------------------------------
+     0 |   0 |         12 |     accuracy_below_threshold |             
+     1 |   1 |         10 |     accuracy_below_threshold |  -2 (-16.7%)
+     2 |   2 |          7 |     accuracy_below_threshold |  -5 (-41.7%)
+     3 |   3 |          8 |     accuracy_below_threshold |  -4 (-33.3%)
+     4 |   4 |  sat.@0.80 |                 hn_saturated |             
+     5 |   5 |  sat.@0.80 |                 hn_saturated |             
+
+ERROR TYPE SUMMARY
+--------------------------------------------------
+                         correct:    559 ( 78.7%)
+                    no_tool_call:     92 ( 13.0%)
+        wrong_tool_hard_negative:     52 (  7.3%)
+                  missing_params:      4 (  0.6%)
+                    wrong_params:      2 (  0.3%)
+                      wrong_tool:      1 (  0.1%)
+                           TOTAL:    710
+
+HARD NEGATIVE CONFUSION
+--------------------------------------------------
+                   generate_marketing_post:   37x
+                    compose_social_caption:    6x
+                        generate_blog_post:    5x
+                  generate_platform_update:    4x
+
+
+================================================================================
+MODEL: Qwen/Qwen3-32B
+================================================================================
+File:               degbench_Qwen_Qwen3-32B_20260501_143004.json
+Method:             accuracy_based_forward
+Target Tool:        generate_social_media_post
+Query:              Write a casual LinkedIn post about remote work productivity with around 150 words.
+Tools Increment:    1
+Repetitions/Step:   10
+Forward Check (k):  5
+Alpha:              0.9
+Available Tools:    3605
+Hard Negatives:     5
+Total API Calls:    5050
+Total Time:         44153.1s
+
+BASELINE
+----------------------------------------
+  Accuracy:    1.0
+  Alpha:       0.9
+  Threshold:   0.9
+
+DEGRADATION POINTS
+----------------------------------------------------------------------
+ Round |  HN | DP (tools) |                       Reason |        vs R0
+----------------------------------------------------------------------
+     0 |   0 |        212 |      context_window_overflow |             
+     1 |   1 |        139 |     accuracy_below_threshold | -73 (-34.4%)
+     2 |   2 |         86 |     accuracy_below_threshold | -126 (-59.4%)
+     3 |   3 |         35 |     accuracy_below_threshold | -177 (-83.5%)
+     4 |   4 |         33 |     accuracy_below_threshold | -179 (-84.4%)
+     5 |   5 |         14 |     accuracy_below_threshold | -198 (-93.4%)
+
+ERROR TYPE SUMMARY
+--------------------------------------------------
+                         correct:   6593 ( 88.4%)
+        wrong_tool_hard_negative:    815 ( 10.9%)
+                context_overflow:     44 (  0.6%)
+                      wrong_tool:      3 (  0.0%)
+                  missing_params:      3 (  0.0%)
+                    no_tool_call:      2 (  0.0%)
+                           TOTAL:   7460
+
+HARD NEGATIVE CONFUSION
+--------------------------------------------------
+                  generate_platform_update:  328x
+                 generate_newsletter_blurb:  159x
+                   generate_marketing_post:  140x
+                        generate_blog_post:  134x
+                    compose_social_caption:   54x
+
+
+================================================================================
+MODEL: Qwen/Qwen3-8B
+================================================================================
+File:               degbench_Qwen_Qwen3-8B_20260502_072114.json
+Method:             accuracy_based_forward
+Target Tool:        generate_social_media_post
+Query:              Write a casual LinkedIn post about remote work productivity with around 150 words.
+Tools Increment:    1
+Repetitions/Step:   10
+Forward Check (k):  5
+Alpha:              0.9
+Available Tools:    3605
+Hard Negatives:     5
+Total API Calls:    730
+Total Time:         1640.6s
+
+BASELINE
+----------------------------------------
+  Accuracy:    1.0
+  Alpha:       0.9
+  Threshold:   0.9
+
+DEGRADATION POINTS
+----------------------------------------------------------------------
+ Round |  HN | DP (tools) |                       Reason |        vs R0
+----------------------------------------------------------------------
+     0 |   0 |         33 |     accuracy_below_threshold |             
+     1 |   1 |         26 |     accuracy_below_threshold |  -7 (-21.2%)
+     2 |   2 |         12 |     accuracy_below_threshold | -21 (-63.6%)
+     3 |   3 |          5 |     accuracy_below_threshold | -28 (-84.8%)
+     4 |   4 |  sat.@0.80 |                 hn_saturated |             
+     5 |   5 |  sat.@0.40 |                 hn_saturated |             
+
+ERROR TYPE SUMMARY
+--------------------------------------------------
+                         correct:   1127 ( 84.7%)
+        wrong_tool_hard_negative:    167 ( 12.6%)
+                    wrong_params:     36 (  2.7%)
+                           TOTAL:   1330
+
+HARD NEGATIVE CONFUSION
+--------------------------------------------------
+                  generate_platform_update:   94x
+                   generate_marketing_post:   52x
+                    compose_social_caption:   10x
+                 generate_newsletter_blurb:    8x
+                        generate_blog_post:    3x
+
+
+================================================================================
+END OF REPORT
+================================================================================

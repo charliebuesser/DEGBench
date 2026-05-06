@@ -1,0 +1,61 @@
+{
+  "target_tool": {
+    "name": "generate_social_media_post",
+    "description": "Generate a ready-to-publish social media post for a given platform, topic, tone, and target length.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["twitter", "linkedin", "instagram", "facebook"],
+          "description": "Target social media platform the post is written for."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Subject matter the post should be about."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["professional", "casual", "humorous", "inspirational"],
+          "description": "Tone of voice used in the post."
+        },
+        "word_count": {
+          "type": "integer",
+          "description": "Target length of the post in words."
+        }
+      },
+      "required": ["platform", "topic", "tone", "word_count"]
+    }
+  },
+  "target_query": "Write a casual LinkedIn post about remote work productivity with around 150 words.",
+  "expected_parameters": {
+    "platform": "linkedin",
+    "topic": "remote work productivity",
+    "tone": "casual",
+    "word_count": 150
+  },
+  "files": {
+    "random_distractors": "unique_tools_cleaned_generate_social_media_post.json",
+    "hard_negatives": "hard_negatives_distractors.json"
+  },
+  "benchmark": {
+    "model": "Qwen/Qwen3-1.7B",
+    "system_prompt": "You are a helpful assistant with access to a set of tools. When the user's request can be fulfilled by one of the provided tools, select the single most appropriate tool and call it with the correct arguments. If no tool fits, answer directly.",
+    "repetitions_per_step": 10,
+    "tools_increment": 1,
+    "forward_check_count": 5,
+    "alpha": 0.9,
+    "num_hard_negative_rounds": 6,
+    "inference_base_url": "http://localhost:8010/v1/",
+    "api_key": "",
+    "inference": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "seed": null,
+      "max_tokens": null,
+      "enable_thinking": false
+    }
+  }
+}
