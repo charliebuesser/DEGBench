@@ -42,7 +42,7 @@ A Degradation Point is the minimum number of tools $t$ at which a model's accura
 Formally:
 
 $$
-\text{DP} = \min \left\{ t \in \mathbb{N} \;\middle|\; \text{Acc}(t) < \tau \;\land\; \forall\, i \in \{1, \ldots, k\} : \text{Acc}(t + i) < \tau \right\}
+\text{DP} = \min \{ t \in \mathbb{N} \mid \text{Acc}(t) < \tau \;\land\; \forall\, i \in \{1, \ldots, k\} : \text{Acc}(t + i) < \tau \}
 $$
 
 Where:
